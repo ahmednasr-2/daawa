@@ -1,0 +1,326 @@
+@import 'tailwindcss';
+
+/* ============================================================================
+   Daawa — design tokens
+   Paper, ink and a single hairline of gold. No gradients, no second accent.
+   ========================================================================= */
+
+:root {
+  /* Surfaces — warm white through to deep beige */
+  --dw-paper: #fbf8f4;
+  --dw-paper-warm: #f7f2ea;
+  --dw-linen: #f3ede4;
+  --dw-sand: #e4dacb;
+  --dw-sand-deep: #cfc0ab;
+
+  /* Ink — warm charcoal, never pure black */
+  --dw-ink: #1c1a17;
+  --dw-ink-soft: #4a443c;
+  --dw-ink-muted: #7a7267;
+
+  /* Gold — rules and small caps only. Never a fill. */
+  --dw-gold: #b08d57;
+  --dw-gold-ink: #8a6a31;
+  --dw-gold-wash: #f0e7d8;
+
+  /* Henna — reserved for confirmation and error states */
+  --dw-henna: #7a2e2a;
+
+  /* Typography — Latin defaults, overridden for Arabic below */
+  --dw-font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --dw-font-body: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --dw-font-invite: 'Bodoni Moda', Didot, Georgia, serif;
+  --dw-font-invite-body: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --radius: 0.25rem;
+  color-scheme: light;
+
+  /* Invitation surface. Each template overwrites these on its own wrapper;
+     the defaults keep the utilities meaningful outside an invitation. */
+  --iv-paper: #fbf8f4;
+  --iv-surface: #f3ede4;
+  --iv-ink: #1c1a17;
+  --iv-ink-muted: #7a7267;
+  --iv-accent: #b08d57;
+  --iv-rule: #e4dacb;
+}
+
+/* Arabic swaps the faces, not just the strings. */
+html[lang='ar'] {
+  --dw-font-display: 'Amiri', 'Times New Roman', serif;
+  --dw-font-body: 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+  --dw-font-invite: 'Aref Ruqaa', 'Amiri', serif;
+  --dw-font-invite-body: 'IBM Plex Sans Arabic', ui-sans-serif, sans-serif;
+}
+
+/* ---- shadcn/ui variable contract, pointed at Daawa tokens ---------------- */
+
+:root {
+  --background: var(--dw-paper);
+  --foreground: var(--dw-ink);
+  --card: var(--dw-paper);
+  --card-foreground: var(--dw-ink);
+  --popover: var(--dw-paper);
+  --popover-foreground: var(--dw-ink);
+  --primary: var(--dw-ink);
+  --primary-foreground: var(--dw-paper);
+  --secondary: var(--dw-linen);
+  --secondary-foreground: var(--dw-ink);
+  --muted: var(--dw-linen);
+  --muted-foreground: var(--dw-ink-muted);
+  --accent: var(--dw-gold-wash);
+  --accent-foreground: var(--dw-gold-ink);
+  --destructive: var(--dw-henna);
+  --destructive-foreground: var(--dw-paper);
+  --border: var(--dw-sand);
+  --input: var(--dw-sand-deep);
+  --ring: var(--dw-gold);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-paper: var(--dw-paper);
+  --color-paper-warm: var(--dw-paper-warm);
+  --color-linen: var(--dw-linen);
+  --color-sand: var(--dw-sand);
+  --color-sand-deep: var(--dw-sand-deep);
+  --color-ink: var(--dw-ink);
+  --color-ink-soft: var(--dw-ink-soft);
+  --color-ink-muted: var(--dw-ink-muted);
+  --color-gold: var(--dw-gold);
+  --color-gold-ink: var(--dw-gold-ink);
+  --color-gold-wash: var(--dw-gold-wash);
+  --color-henna: var(--dw-henna);
+
+  --color-iv-paper: var(--iv-paper);
+  --color-iv-surface: var(--iv-surface);
+  --color-iv-ink: var(--iv-ink);
+  --color-iv-ink-muted: var(--iv-ink-muted);
+  --color-iv-accent: var(--iv-accent);
+  --color-iv-rule: var(--iv-rule);
+
+  --font-display: var(--dw-font-display);
+  --font-body: var(--dw-font-body);
+  --font-invite: var(--dw-font-invite);
+  --font-invite-body: var(--dw-font-invite-body);
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade: fade 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-out: fade 0.18s ease-in reverse both;
+  --animate-dialog-in: dialog-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-dialog-out: dialog-in 0.16s ease-in reverse both;
+  --animate-pop-in: pop-in 0.14s ease-out both;
+  --animate-pop-out: pop-in 0.1s ease-in reverse both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ============================================================================
+   Base
+   ========================================================================= */
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-ink);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--color-gold-wash);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+
+  /* Arabic runs slightly larger — Naskh x-heights sit low against Latin. */
+  html[lang='ar'] body {
+    font-size: 1.03em;
+    line-height: 1.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================================
+   Utilities
+   ========================================================================= */
+
+@utility eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* Arabic has no case, and letterspacing breaks the joins. */
+html[lang='ar'] .eyebrow {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.8125rem;
+}
+
+/* Cotton card stock, at 3.5% */
+@utility grain {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* A rule the eyebrow sits inside, rather than above */
+@utility rule-through {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  &::before,
+  &::after {
+    content: '';
+    height: 1px;
+    flex: 1;
+    background: var(--color-gold);
+    opacity: 0.45;
+  }
+}
+
+@utility scroll-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &[data-visible='true'] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
